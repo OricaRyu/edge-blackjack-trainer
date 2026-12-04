@@ -92,7 +92,7 @@ export function Summary({
         <button className="btn btn-ghost btn-lg" onClick={onAgain}>
           <RotateCcw size={18} /> Again
         </button>
-        <button className="btn btn-primary btn-lg" onClick={onDone} autoFocus>
+        <button className="btn btn-primary btn-lg" onClick={onDone}>
           {doneLabel}
         </button>
       </motion.div>

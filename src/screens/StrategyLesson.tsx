@@ -385,9 +385,11 @@ function Feedback({ ans, sit, showEV, onNext }: { ans: Answer; sit: Situation; s
           )}
         </AnimatePresence>
 
-        <motion.button whileTap={{ scale: 0.97 }} className={`btn btn-block btn-lg ${right ? 'btn-good' : 'btn-bad'}`} onClick={onNext} autoFocus>
-          {right ? 'Continue' : 'Got it'}
-        </motion.button>
+        <div className="fsheet-actions">
+          <motion.button whileTap={{ scale: 0.97 }} className={`btn btn-block btn-lg ${right ? 'btn-good' : 'btn-bad'}`} onClick={onNext}>
+            {right ? 'Continue' : 'Got it'}
+          </motion.button>
+        </div>
       </div>
     </motion.div>
   );

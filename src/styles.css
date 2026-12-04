@@ -1555,22 +1555,33 @@ kbd {
   border-radius: 26px 26px 0 0;
   border-top: 1px solid var(--border-strong);
   box-shadow: 0 -20px 50px -10px rgba(0, 0, 0, 0.45);
-  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--sheet-bg);
+  overscroll-behavior: contain;
 }
 .fsheet.good {
-  background: color-mix(in srgb, var(--good) 10%, var(--surface));
+  --sheet-bg: color-mix(in srgb, var(--good) 10%, var(--surface));
   --tone: var(--good);
   --tone-text: var(--good-text);
 }
 .fsheet.bad {
-  background: color-mix(in srgb, var(--bad) 9%, var(--surface));
+  --sheet-bg: color-mix(in srgb, var(--bad) 9%, var(--surface));
   --tone: var(--bad);
   --tone-text: var(--bad-text);
 }
 .fsheet-inner {
   max-width: 600px;
   margin: 0 auto;
-  padding: 20px 20px 18px;
+  padding: 20px 20px 0;
+}
+/* Button stays pinned to the bottom while the explanation scrolls above it. */
+.fsheet-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 -20px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  background: var(--sheet-bg);
+  box-shadow: 0 -12px 16px -8px var(--sheet-bg);
 }
 .fsheet-head {
   display: flex;
@@ -2207,13 +2218,14 @@ kbd {
 .cluster {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px;
   max-width: 100%;
 }
 .cluster-card {
   position: relative;
-  margin: 0 -8px;
+}
+/* Fan like a real hand: each card covers the next one's right side, corner indices stay visible. */
+.cluster-card + .cluster-card {
+  margin-left: calc(var(--lg) * -0.3);
 }
 .mini-tag {
   position: absolute;

@@ -217,9 +217,11 @@ function Game({ onAgain }: { onAgain: () => void }) {
                 <Info size={16} />
                 <span>{explanation}</span>
               </div>
-              <button className={`btn btn-block btn-lg ${picked === q.answer ? 'btn-good' : 'btn-bad'}`} onClick={next} autoFocus>
-                Continue
-              </button>
+              <div className="fsheet-actions">
+                <button className={`btn btn-block btn-lg ${picked === q.answer ? 'btn-good' : 'btn-bad'}`} onClick={next}>
+                  Continue
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
